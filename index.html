@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Icann ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+background:#000;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+.slider{
+display:flex;
+width:800vw;
+height:100vh;
+transition:transform .6s ease;
+}
+
+.slide{
+width:100vw;
+height:100vh;
+flex-shrink:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#fff;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:contain;
+background:white;
+}
+
+button{
+position:fixed;
+top:50%;
+transform:translateY(-50%);
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+font-size:30px;
+background:rgba(255,255,255,.8);
+cursor:pointer;
+z-index:10;
+}
+
+.prev{
+left:15px;
+}
+
+.next{
+right:15px;
+}
+
+.indicator{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:18px;
+background:rgba(0,0,0,.4);
+padding:8px 20px;
+border-radius:30px;
+}
+
+@media(max-width:768px){
+
+.slide img{
+object-fit:contain;
+}
+
+button{
+width:45px;
+height:45px;
+font-size:22px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+<source src="LANY - you! (official video).mp3" type="audio/mpeg">
+</audio>
+
+<div class="slider" id="slider">
+
+<div class="slide">
+<img src="foto.jpg1.jpeg" alt="fotopertama">
+</div>
+
+<div class="slide">
+<img src="foto.jpg2.jpeg" alt="fotokedua">
+</div>
+
+<div class="slide">
+<img src="foto.jpg3.jpeg" alt="fotoketiga">
+</div>
+
+<div class="slide">
+<img src="foto.jpg4.jpeg" alt="fotokeempat">
+</div>
+
+<div class="slide">
+<img src="foto.jpg5.jpeg" alt="fotokelima">
+</div>
+
+<div class="slide">
+<img src="foto.jpg6.jpeg" alt="fotokeenam">
+</div>
+
+<div class="slide">
+<img src="foto.jpg7.jpeg" alt="fotoketujuh">
+</div>
+
+<div class="slide">
+<img src="foto.jpg8.jpeg" alt="fotokedelapan">
+</div>
+
+</div>
+
+<button class="prev">&#10094;</button>
+<button class="next">&#10095;</button>
+
+<div class="indicator" id="indicator">
+1 / 8
+</div>
+
+<script>
+
+const slider=document.getElementById("slider");
+const slides=document.querySelectorAll(".slide");
+const indicator=document.getElementById("indicator");
+
+let index=0;
+
+function update(){
+
+slider.style.transform=`translateX(-${index*100}vw)`;
+
+indicator.innerHTML=(index+1)+" / "+slides.length;
+
+}
+
+document.querySelector(".next").onclick=()=>{
+
+if(index<slides.length-1){
+index++;
+update();
+}
+
+}
+
+document.querySelector(".prev").onclick=()=>{
+
+if(index>0){
+index--;
+update();
+}
+
+}
+
+let startX=0;
+
+document.addEventListener("touchstart",(e)=>{
+startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",(e)=>{
+
+let endX=e.changedTouches[0].clientX;
+
+if(startX-endX>50){
+
+if(index<slides.length-1){
+index++;
+update();
+}
+
+}
+
+if(endX-startX>50){
+
+if(index>0){
+index--;
+update();
+}
+
+}
+
+});
+
+document.addEventListener("keydown",(e)=>{
+
+if(e.key=="ArrowRight"){
+
+if(index<slides.length-1){
+index++;
+update();
+}
+
+}
+
+if(e.key=="ArrowLeft"){
+
+if(index>0){
+index--;
+update();
+}
+
+}
+
+});
+
+const audio=document.getElementById("music");
+
+window.addEventListener("load",()=>{
+
+audio.play().catch(()=>{
+
+document.body.addEventListener("click",()=>{
+audio.play();
+},{once:true});
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
